@@ -4,13 +4,14 @@ import usersRouter from "./routes/usresRoute.js";
 import { mongoDB } from "./config/mongoDB.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import cookieParser from "cookie-parser";
+import { Env } from "./utils/env.js";
 
 dotenv.config();
-console.log("SERVER API KEY:", process.env.RESEND_API_KEY);
+console.log("SERVER API KEY:", Env.RESEND_API_KEY);
 
 mongoDB();
 
-const port = process.env.PORT;
+const port = Env.PORT;
 const app = express();
 
 // middleware
